@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No pasaré otro San Valentín sol@</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-image: linear-gradient(135deg, #00e7d4, #505488, #ef3f80, #161569, #ef3f80, #505488, #00e7d4);
+            background-size: 500%;
+            animation: fanimado 60s infinite;
+            font-family: Arial, sans-serif;
+        }
+        .contenedor {
+            width: 100vw;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+        }
+        .titulo {
+            margin-bottom: 20px;
+        }
+        .titulo h1 {
+            font-size: 2.5rem;
+            color: #000;
+        }
+        .titulo img {
+            width: 500px;
+            border-radius: 10px;
+        }
+        .opciones p {
+            background: #ff0080;
+            display: inline-block;
+            padding: 12px 20px;
+            color: #ffffff;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: absolute;
+        }
+        .opciones p:hover {
+            background: #e60074;
+        }
+        #no {
+            top: 20%;
+            left: 20%;
+        }
+        #si {
+            background: #515050;
+            color: #ffffff;
+            padding: 0;
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px; /* Tamaño ajustado */
+            height: 500px; /* Tamaño ajustado */
+            text-align: center;
+            border-radius: 10px;
+            z-index: 10;
+        }
+        #si img {
+            width: 100%;
+            height: 100%; /* Ajusta la imagen al contenedor */
+            object-fit: cover; /* Mantiene la proporción y cubre el contenedor */
+            border-radius: 10px;
+        }
+        #si h2 {
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        #espera {
+            display: none;
+            background: #000;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+        @keyframes fanimado {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="titulo">
+        <h1>¿QUIERES SER MI NOVIA?</h1>
+        <img src="https://p4.wallpaperbetter.com/wallpaper/880/908/54/smile-hands-heart-fairy-tail-wallpaper-preview.jpg" alt="Corazón con sonrisa">
+    </div>
+    <div class="opciones">
+        <p id="no">NO</p>
+        <p onclick="dijoSi()">SI</p>
+        <div id="si">
+            <img src="https://i.pinimg.com/736x/92/12/de/9212de6788ae975934d9c2c8f198e10d.jpg" alt="Feliz primer día de novios">
+            <h2>Sabía que no podrías decir que no. Feliz primer día de novios.</h2>
+        </div>
+        <div id="espera">Espera <span id="contador">3</span> segundos...</div>
+    </div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+    function getRandomPosition() {
+        var windowWidth = $(window).width();
+        var windowHeight = $(window).height();
+        var buttonWidth = $("#no").outerWidth();
+        var buttonHeight = $("#no").outerHeight();
+        var maxLeft = windowWidth - buttonWidth;
+        var maxTop = windowHeight - buttonHeight;
+        var randomLeft = Math.random() * maxLeft;
+        var randomTop = Math.random() * maxTop;
+        return { left: randomLeft + "px", top: randomTop + "px" };
+    }
+
+    function moveButton() {
+        var newPosition = getRandomPosition();
+        $("#no").css({ left: newPosition.left, top: newPosition.top });
+    }
+
+    moveButton();
+    setInterval(moveButton, 1000);
+
+    $("#no").hover(moveButton);
+});
+
+function dijoSi(){
+    $(".titulo, .opciones p").fadeOut(); // Ocultar el mensaje y opciones
+    $("#si").fadeIn(); // Mostrar la imagen
+    setTimeout(function() {
+        $("#si").fadeOut(); // Ocultar la imagen después de 3 segundos
+        $("#espera").fadeIn(); // Mostrar el mensaje de espera
+        var contador = 3;
+        var interval = setInterval(function() {
+            $("#contador").text(--contador);
+            if (contador <= 0) {
+                clearInterval(interval);
+                $("#espera").fadeOut();
+                window.location.href = "flores.html";
+            }
+        }, 1000);
+    }, 3000); // Mostrar la imagen durante 3 segundos antes de mostrar el mensaje de espera
+}
+</script>
+</body>
+</html>
